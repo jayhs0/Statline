@@ -8,8 +8,10 @@ from nba_api.stats.static import players
 from sqlalchemy import create_engine, text
 
 load_dotenv()
-engine = create_engine(os.getenv("DATABASE_URL"))
-
+db_url = os.getenv("DATABASE_URL", "")
+db_url = db_url.replace("postgresql+psycopg://", "postgresql://")
+db_url = db_url.replace("postgres://", "postgresql://")
+engine = create_engine(db_url)
 
 def clean(value):
     """Turn pandas/numpy values into plain Python values."""

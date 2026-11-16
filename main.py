@@ -10,7 +10,10 @@ from sqlalchemy import create_engine, text
 from load_player import save_player
 
 load_dotenv()
-engine = create_engine(os.getenv("DATABASE_URL"))
+db_url = os.getenv("DATABASE_URL", "")
+db_url = db_url.replace("postgresql+psycopg://", "postgresql://")
+db_url = db_url.replace("postgres://", "postgresql://")
+engine = create_engine(db_url)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
